@@ -370,6 +370,12 @@ type VPNPermissions struct{}
 // KubernetesPermissions represents kubernetes service permissions for policy (v2).
 type KubernetesPermissions struct {
 	Rules *[]KubernetesRule `json:"rules,omitempty"`
+	// DenyRules are evaluated with precedence over Rules: a request matching
+	// any deny rule is rejected regardless of what Rules would allow. Deny
+	// rules reuse KubernetesRule's shape but are matched fail-closed (an
+	// unspecified dimension denies broadly), so the matching logic differs
+	// from allow rules.
+	DenyRules *[]KubernetesRule `json:"deny_rules,omitempty"`
 }
 
 // KubernetesRule represents a single kubernetes rule for kubernetes service permissions for policy (v2).
